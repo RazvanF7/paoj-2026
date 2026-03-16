@@ -1,5 +1,6 @@
 package com.pao.laboratory03.enums;
 
+
 /**
  * Exercițiul 2 — Enum-uri
  *
@@ -49,8 +50,33 @@ package com.pao.laboratory03.enums;
  */
 public class Main {
     public static void main(String[] args) {
-        // TODO: implementează pașii de mai sus
-        // Hint: creează mai întâi fișierul Priority.java în acest pachet
+        System.out.println("Toate prioritatile");
+        for (Priority p : Priority.values()) {
+            System.out.println(p.getEmoji() + " " + p.name()
+                    + " (level=" + p.getLevel() + ", color=" + p.getColor() + ")");
+        }
+
+        System.out.println("\nSwitch pe prioritate");
+        Priority current = Priority.HIGH;
+        switch (current) {
+            case LOW:      System.out.println("OK."); break;
+            case MEDIUM:   System.out.println("Prioritate medie."); break;
+            case HIGH:     System.out.println("Prioritate ridicata!"); break;
+            case CRITICAL: System.out.println("Critical!"); break;
+        }
+
+        System.out.println("\nvalueOf");
+        Priority fromString = Priority.valueOf("HIGH");
+        System.out.println("Priority.valueOf(\"HIGH\") = " + fromString);
+
+        System.out.println("\nComparare enum");
+        System.out.println("HIGH == HIGH? " + (Priority.HIGH == Priority.HIGH));
+        System.out.println("HIGH == LOW? " + (Priority.HIGH == Priority.LOW));
+
+        System.out.println("\nname() și ordinal()");
+        for (Priority p : Priority.values()) {
+            System.out.println(p.name() + ": name=" + p.name() + ", ordinal=" + p.ordinal());
+        }
     }
 }
 

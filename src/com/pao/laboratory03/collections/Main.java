@@ -1,5 +1,8 @@
 package com.pao.laboratory03.collections;
 
+import java.util.*;
+
+
 /**
  * Exercițiul 1 — Colecții: HashMap și TreeMap
  *
@@ -14,7 +17,8 @@ package com.pao.laboratory03.collections;
  * 4. Verifică dacă există cheia "rust" cu containsKey().
  * 5. Afișează DOAR cheile (keySet()), apoi DOAR valorile (values()).
  * 6. Parcurge map-ul cu entrySet() și afișează "cheia -> valoarea" pentru fiecare intrare.
- *
+
+
  * PARTEA B — TreeMap (sortare automată)
  * 7. Creează un TreeMap<String, Integer> din același HashMap (constructor cu argument).
  * 8. Afișează TreeMap-ul — observă ordinea alfabetică a cheilor.
@@ -50,7 +54,42 @@ package com.pao.laboratory03.collections;
  */
 public class Main {
     public static void main(String[] args) {
-        // TODO: implementează cele 3 părți de mai sus
+        String[] words = {"java", "python", "java", "c++", "python", "java", "rust", "c++", "go"};
+        HashMap<String, Integer> dict = new HashMap<>();
+
+        for (String word : words) {
+            dict.put(word, dict.getOrDefault(word, 0) + 1);
+        }
+
+        System.out.println("PARTEA A: HashMap frecventa cuvintelor");
+        System.out.println("Frecventa: " + dict);
+        System.out.println("Conține 'rust'? " + dict.containsKey("rust"));
+        System.out.println("Chei: " + dict.keySet());
+        System.out.println("Valori: " + dict.values());
+
+        for (Map.Entry<String, Integer> entry : dict.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
+
+        
+        TreeMap<String, Integer> treeMap = new TreeMap<>(dict);
+        System.out.println("\n PARTEA B: TreeMap sortare automata ");
+        System.out.println("Sortat: " + treeMap);
+        System.out.println("Prima cheie: " + treeMap.firstKey());
+        System.out.println("Ultima cheie: " + treeMap.lastKey());
+
+        System.out.println("\n PARTEA C: Map cu obiecte");
+        HashMap<String, List<String>> cursuri = new HashMap<>();
+
+        cursuri.put("PAOJ", new ArrayList<>(Arrays.asList("Ana", "Mihai", "Ion")));
+        cursuri.put("BD", new ArrayList<>(Arrays.asList("Ana", "Elena")));
+
+        System.out.println("Studenti la PAOJ: " + cursuri.get("PAOJ"));
+
+        if (cursuri.containsKey("BD")) {
+            cursuri.get("BD").add("George");
+        }
+        System.out.println("Studenti la BD: " + cursuri.get("BD"));
     }
 }
 
