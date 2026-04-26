@@ -12,24 +12,24 @@ public class Main {
         double sumaStandard = 0, sumaDiscounted = 0;
         for (int i = 0; i < n; i++) {
             String line = sc.nextLine().trim();
-            String[] tokens = line.split(" ");
-            if (tokens[0].equals("STANDARD")) {
-                String nume = tokens[1];
-                double pret = Double.parseDouble(tokens[2]);
+            String[] cuv = line.split(" ");
+            if (cuv[0].equals("STANDARD")) {
+                String nume = cuv[1];
+                double pret = Double.parseDouble(cuv[2]);
                 Comanda c = new ComandaStandard(nume, pret);
                 comenzi.add(c);
                 nrStandard++;
                 sumaStandard += c.pretFinal();
-            } else if (tokens[0].equals("DISCOUNTED")) {
-                String nume = tokens[1];
-                double pret = Double.parseDouble(tokens[2]);
-                int discount = Integer.parseInt(tokens[3]);
+            } else if (cuv[0].equals("DISCOUNTED")) {
+                String nume = cuv[1];
+                double pret = Double.parseDouble(cuv[2]);
+                int discount = Integer.parseInt(cuv[3]);
                 Comanda c = new ComandaRedusa(nume, pret, discount);
                 comenzi.add(c);
                 nrDiscounted++;
                 sumaDiscounted += c.pretFinal();
-            } else if (tokens[0].equals("GIFT")) {
-                String nume = tokens[1];
+            } else if (cuv[0].equals("GIFT")) {
+                String nume = cuv[1];
                 Comanda c = new ComandaGratuita(nume);
                 comenzi.add(c);
                 nrGift++;
