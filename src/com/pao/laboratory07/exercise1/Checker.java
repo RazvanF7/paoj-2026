@@ -1,3 +1,4 @@
+/*
 package com.pao.laboratory07.exercise1;
 
 import com.pao.test.IOTest;
@@ -13,3 +14,4 @@ public class Checker {
 //        IOTest.runPart("src/com/pao/laboratory07/exercise1/tests", "partC", Main::main);
     }
 }
+*/

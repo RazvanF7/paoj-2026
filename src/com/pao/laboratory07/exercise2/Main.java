@@ -1,3 +1,4 @@
+/*
 package com.pao.laboratory07.exercise2;
 
 import java.util.*;
@@ -49,3 +50,4 @@ public class Main {
         System.out.printf("Total platit: %.2f lei\n", sumaStandard + sumaDiscounted);
     }
 }
+*/
